@@ -273,7 +273,9 @@ function hasBoxedPrimitiveBrand(value: unknown, valueOf: () => unknown): boolean
 function isBoxedPrimitiveObject(value: unknown): boolean {
 	return hasBoxedPrimitiveBrand(value, String.prototype.valueOf)
 		|| hasBoxedPrimitiveBrand(value, Boolean.prototype.valueOf)
-		|| hasBoxedPrimitiveBrand(value, Number.prototype.valueOf);
+		|| hasBoxedPrimitiveBrand(value, Number.prototype.valueOf)
+		|| hasBoxedPrimitiveBrand(value, Symbol.prototype.valueOf)
+		|| hasBoxedPrimitiveBrand(value, BigInt.prototype.valueOf);
 }
 
 // Boundaries for the guards, to keep them simple:

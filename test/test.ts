@@ -531,6 +531,21 @@ test('detect is also exported as a named export', () => {
 	assert.strictEqual(detect('🦄'), 'string');
 });
 
+test('detect throws for boxed primitive objects', () => {
+	for (const fixture of [Object('🦄'), Object(true), Object(6), Object(Symbol('🦄')), Object(6n)]) {
+		assert.throws(() => {
+			detect(fixture);
+		}, {
+			name: 'TypeError',
+			message: 'Please don\'t use object wrappers for primitive types',
+		});
+	}
+
+	// A faked tag does not make a plain object a boxed primitive.
+	assert.strictEqual(detect({[Symbol.toStringTag]: 'Symbol'}), 'Object');
+	assert.strictEqual(detect({[Symbol.toStringTag]: 'BigInt'}), 'Object');
+});
+
 test('is.positiveNumber', () => {
 	assert.ok(is.positiveNumber(6));
 	assert.ok(is.positiveNumber(1.4));
